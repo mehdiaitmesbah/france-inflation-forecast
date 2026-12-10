@@ -1,0 +1,43 @@
+---
+title: "Inflation en France de 1960 à 2023"
+subtitle: "Réanalyse individuelle du projet de Master 1"
+author: "Mehdi Aït-Mesbah"
+output: html_document
+---
+
+## Prévoir le taux de l’année suivante
+
+L’analyse utilise les observations annuelles de la Banque mondiale (FP.CPI.TOTL.ZG). Le script partagé avec le dépôt régénère les figures et les résultats. Les taux sont exprimés en pourcentage.
+
+```{r calcul, results='hide'}
+source("scripts/analysis.R", encoding="UTF-8")
+```
+
+## Distribution et stationnarité
+
+```{r serie, echo=FALSE, out.width="100%"}
+knitr::kable(desc, digits=2)
+knitr::include_graphics("resultats/historique.png")
+knitr::include_graphics("resultats/diagnostics.png")
+knitr::kable(adf, digits=3)
+```
+
+La fréquence annuelle ne permet pas de mesurer les effets saisonniers mensuels. Avec constante et un retard, la statistique ADF passe sous le seuil approximatif de −2,9 après différenciation. Les modèles sont ajustés sur la variation du taux.
+
+## Diagnostics et validation temporelle
+
+```{r validation, echo=FALSE, out.width="100%"}
+knitr::kable(diag_table, digits=4)
+knitr::kable(scores, digits=3)
+knitr::include_graphics("resultats/comparaison.png")
+```
+
+Sur les prévisions de 2004 à 2023, la référence naïve minimise la MAE et la RMSE. AR(1) obtient la plus faible erreur absolue moyenne parmi les trois modèles ajustés. Les écarts sont modestes.
+
+## Prévision historique pour 2024
+
+```{r prevision, echo=FALSE}
+knitr::kable(future, digits=2)
+```
+
+Les intervalles prédictifs à 95 % supposent des innovations gaussiennes. Le rejet de la normalité des résidus invite à la prudence. Les chocs de prix soudains restent difficiles à anticiper à partir des seuls taux passés.
